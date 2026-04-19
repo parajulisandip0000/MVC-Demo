@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVC Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+            color: #1f2933;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 48px auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .card {
+            background: #eef4ff;
+            border-left: 4px solid #2563eb;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .task-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .editing {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .task-name {
+            font-weight: 600;
+        }
+
+        .task-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .inline-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .inline-form input[type="hidden"] {
+            display: none;
+        }
+
+        .inline-form input[type="text"],
+        .edit-form input[type="text"] {
+            min-width: 220px;
+        }
+
+        .secondary-button {
+            background: #0f766e;
+        }
+
+        .danger-button {
+            background: #dc2626;
+        }
+
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 10px 16px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            form,
+            .task-actions,
+            .inline-form,
+            .edit-form {
+                flex-direction: column;
+            }
+
+            .inline-form input[type="text"],
+            .edit-form input[type="text"] {
+                min-width: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Simple MVC Task App</h1>
+
+        <div class="card">
+            <strong>Model:</strong> stores the task list.<br>
+            <strong>View:</strong> this HTML file displays the page.<br>
+            <strong>Controller:</strong> receives requests and updates the model.
+        </div>
+
+        <form action="/add-task" method="post">
+            <input type="text" name="task" placeholder="Add a new task" required>
+            <button type="submit">Add</button>
+        </form>
+
+        <h2>Tasks</h2>
+        <ul>
+            $task_items
+        </ul>
+    </main>
+</body>
+</html>
